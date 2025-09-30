@@ -1,0 +1,25 @@
+<div class="card ui-dialog">
+ <div class="card-header ui-dialog-card-header">
+  <span class="header-title">
+    Welcome {{data.ename}} !! Edit Salary Here
+  </span>
+  <button mat-icon-button matTooltip="Close" [mat-dialog-close] class="header-close-btn">
+    <mat-icon>clear</mat-icon>
+  </button>
+</div>
+<div class="card-body">
+<form [formGroup]="editSalaryForm" (ngSubmit)="onSubmit()">
+  <mat-form-field>
+    <mat-label>Emp Number</mat-label>
+    <input matInput formControlName="empno" value={{data.empno}} placeholder="Emp Number" readonly>
+  </mat-form-field>
+  <mat-form-field>
+    <mat-label> Edit Emp Salary</mat-label>
+    <input matInput  formControlName="sal" placeholder="Emp Salary">
+  </mat-form-field>
+  <div class="button-container">
+        <button type="submit" [disabled]="editSalaryForm.invalid" class="update-button">Update</button>
+      </div>
+</form>
+</div>
+</div>

@@ -1,0 +1,39 @@
+<h1>hello</h1>
+
+<mat-table matSort [dataSource]="employeeTabledatasource" class="mat-elevation-z8">
+
+  <ng-container matColumnDef="empno">
+    <mat-header-cell *matHeaderCellDef mat-sort-header> Emp No </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{element.empno}} </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="ename">
+    <mat-header-cell *matHeaderCellDef mat-sort-header> Name </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{element.ename}} </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="sal">
+    <mat-header-cell *matHeaderCellDef mat-sort-header> Salary </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{element.sal}} </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="hiredate">
+    <mat-header-cell *matHeaderCellDef mat-sort-header> Hire Date </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{element.hiredate | date}} </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <mat-header-cell *matHeaderCellDef> Action </mat-header-cell>
+    <mat-cell *matCellDef="let element">
+      <button mat-icon-button color="primary" (click)="openEditDialog(element)">
+        <mat-icon>edit</mat-icon>
+      </button>
+    </mat-cell>
+  </ng-container>
+
+  <mat-header-row *matHeaderRowDef="employeeTablecolumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: employeeTablecolumns;"></mat-row>
+
+</mat-table>
+
+<mat-paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
